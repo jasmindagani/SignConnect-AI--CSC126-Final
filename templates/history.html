@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}History · SignConnect AI{% endblock %}
+{% block content %}<section class="page-head"><span class="eyebrow">YOUR RECENT ACTIVITY</span><h1>Detection history</h1><p>Results from image uploads and live webcam detections on this device.</p></section>
+<section class="panel"><div class="panel-title"><h2>Recent detections</h2><button class="btn secondary" onclick="loadHistory()">Refresh</button></div><div id="history-list"><p class="muted">Loading history…</p></div></section>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

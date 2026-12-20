@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block title %}Home · SignConnect AI{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">COMPUTER VISION · ASL ALPHABET</span>
+    <h1>Make every sign<br><em>easier to recognize.</em></h1>
+    <p>Explore American Sign Language alphabet recognition with a trained YOLOv8 model. Use your webcam or upload a photo to identify a hand sign.</p>
+    <div class="actions">
+      <a class="btn primary" href="/detect">Open sign detection <span aria-hidden="true">↗</span></a>
+      <a class="btn secondary" href="/alphabet">View A–Z guide</a>
+    </div>
+    <p class="model-status" id="model-status"><span class="status-dot"></span> Checking model status…</p>
+  </div>
+  <div class="hero-visual" aria-label="ASL alphabet preview">
+    <div class="visual-topline"><span class="live-dot"></span> SIGNCONNECT / RECOGNITION</div>
+    <div class="visual-letters"><span>A</span><span class="accent-letter">B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="visual-bottom"><span>ASL ALPHABET</span><span>01 — 26</span></div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading section-heading-left">
+    <span class="eyebrow">START HERE</span>
+    <h2>Everything you need, in one place.</h2>
+    <p>Choose how you want to practice and recognize a sign.</p>
+  </div>
+  <div class="feature-grid">
+    <a class="feature" href="/detect"><div class="feature-icon">◉</div><h3>Live camera</h3><p>Show one hand sign to your webcam and run a detection.</p><span class="feature-link">Open camera ↗</span></a>
+    <a class="feature" href="/detect"><div class="feature-icon">↑</div><h3>Image detection</h3><p>Upload a clear photo and view the predicted letter with confidence.</p><span class="feature-link">Upload an image ↗</span></a>
+    <a class="feature" href="/alphabet"><div class="feature-icon">A–Z</div><h3>Alphabet guide</h3><p>Browse the ASL manual alphabet from A through Z.</p><span class="feature-link">Explore letters ↗</span></a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>
+fetch('/api/status').then(r=>r.json()).then(s=>{
+  const el=document.getElementById('model-status');
+  el.innerHTML = s.model_ready
+    ? '<span class="status-dot ready"></span> Trained model loaded and ready'
+    : '<span class="status-dot warning"></span> Model file missing — add model/best.pt';
+}).catch(()=>{document.getElementById('model-status').textContent='Model status unavailable';});
+</script>{% endblock %}

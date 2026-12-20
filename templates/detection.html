@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% block title %}Detection · SignConnect AI{% endblock %}
+{% block content %}
+<section class="page-head">
+  <span class="eyebrow">RECOGNITION WORKSPACE</span>
+  <h1>Sign detection</h1>
+  <p>Show one ASL hand sign to your camera or upload a clear photo. Your predicted letter appears in the result panel.</p>
+</section>
+<div class="detect-grid">
+  <section class="panel input-panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="camera">◉ &nbsp; Live camera</button>
+      <button class="tab" data-tab="upload">↑ &nbsp; Upload image</button>
+    </div>
+    <div id="camera-pane" class="pane">
+      <div class="camera-box">
+        <video id="camera" autoplay playsinline muted></video>
+        <div id="camera-placeholder" class="camera-placeholder"><span class="camera-placeholder-icon">◉</span><b>Camera preview</b><small>Start your camera to begin</small></div>
+        <span class="camera-corner camera-corner-one"></span><span class="camera-corner camera-corner-two"></span>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="start-camera">Start camera</button>
+        <button class="btn secondary" id="stop-camera" disabled>Stop</button>
+        <button class="btn secondary" id="capture" disabled>Detect sign</button>
+        <button class="btn secondary" id="auto-detect" disabled>Start auto detect</button>
+      </div>
+      <div class="guidance"><b>For a clearer result</b><span>Keep your hand fully visible, face your palm toward the camera, and use a bright, plain background.</span></div>
+    </div>
+    <div id="upload-pane" class="pane hidden">
+      <label class="upload-zone" for="image-file">
+        <span class="upload-symbol">↑</span><b>Choose a photo to analyze</b>
+        <span class="small">PNG, JPG, JPEG, or WEBP · Maximum 12 MB</span>
+        <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <img id="preview" class="preview hidden" alt="Selected image preview">
+      <div class="actions"><button id="run-upload" class="btn primary" disabled>Detect hand sign</button></div>
+      <p class="small">Use a well-lit photo with one clearly visible hand for best results.</p>
+    </div>
+    <div id="message" class="message" role="status"><span class="status-dot"></span> Ready. Start your camera or upload an image.</div>
+  </section>
+  <section class="panel result-panel">
+    <div class="panel-title"><div><span class="eyebrow">ANALYSIS</span><h2>Detection result</h2></div><span class="pill">YOLOv8 MODEL</span></div>
+    <div id="result-empty" class="result-empty">
+      <div class="empty-icon">A–Z</div>
+      <b>Waiting for a hand sign</b>
+      <p>Your detected letter, confidence score, and annotated image will appear here.</p>
+    </div>
+    <div id="primary-prediction" class="primary-prediction hidden" aria-live="polite">
+      <div><span class="prediction-label">PREDICTED LETTER</span><span id="primary-confidence" class="prediction-confidence">0% confidence</span></div>
+      <strong id="primary-letter">A</strong>
+    </div>
+    <img id="result-image" class="result-image hidden" alt="Image with detected hand sign">
+    <div id="result-summary" class="result-summary hidden"></div>
+    <div id="result-list" class="result-list"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/detection.js') }}?v=20261220-darkgold1"></script>{% endblock %}

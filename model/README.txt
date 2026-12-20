@@ -1,0 +1,1 @@
+Place your trained Ultralytics YOLOv8 best.pt file here and name it best.pt. This ZIP does not include trained weights.

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}ASL Hand Sign Alphabet · SignConnect AI{% endblock %}
+
+{% block content %}
+<section class="page-head alphabet-head">
+  <span class="eyebrow">VISUAL LEARNING GUIDE</span>
+  <h1>ASL hand sign alphabet</h1>
+  <p>Explore the American Sign Language fingerspelling alphabet. Each handshape represents a letter from A to Z.</p>
+</section>
+
+<section class="panel alphabet-reference">
+  <div class="alphabet-reference-top">
+    <div>
+      <span class="pill">A–Z · 26 LETTERS</span>
+      <h2>Learn the handshapes</h2>
+      <p class="small">Use this chart as a visual reference while practicing your hand signs.</p>
+    </div>
+    <span class="alphabet-mark" aria-hidden="true">A–Z</span>
+  </div>
+
+  <div class="alphabet-chart-frame">
+    <img
+      class="alphabet-chart-image"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Asl_alphabet_gallaudet_ann.svg/500px-Asl_alphabet_gallaudet_ann.svg.png"
+      alt="Illustrated American Sign Language fingerspelling alphabet chart showing handshapes for letters A through Z"
+      loading="lazy"
+      onerror="this.style.display='none';document.getElementById('alphabet-image-fallback').hidden=false;"
+    >
+    <div id="alphabet-image-fallback" class="alphabet-image-fallback" hidden>
+      <strong>Hand sign chart could not be loaded.</strong>
+      <p>Check your internet connection, then refresh this page. The chart is hosted on Wikimedia Commons.</p>
+    </div>
+  </div>
+
+  <div class="alphabet-notes">
+    <div class="alphabet-note-icon">i</div>
+    <p><strong>Learning note:</strong> The letters J and Z involve movement. Their complete signs are best learned by watching the hand motion, not from a still picture.</p>
+  </div>
+  <p class="alphabet-credit">Illustration: <a href="https://commons.wikimedia.org/wiki/File:Asl_alphabet_gallaudet_ann.svg" target="_blank" rel="noopener">ASL alphabet chart – Wikimedia Commons</a> · Public domain</p>
+</section>
+{% endblock %}
